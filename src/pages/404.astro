@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Página no encontrada · Tu Instante Córdoba"
+  description="No encontramos la página que buscás. Volvé al inicio de Tu Instante Córdoba."
+  noindex
+>
+  <div class="error-shell">
+    <header>
+      <a class="wordmark" href="/" aria-label="Tu Instante Córdoba, inicio">Tu instante<small>CÓRDOBA</small></a>
+    </header>
+    <main>
+      <span class="error-code" aria-hidden="true">404</span>
+      <h1>No encontramos<br />esta página.</h1>
+      <a class="home-link" href="/">Volver al inicio</a>
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .error-shell { max-width: 1500px; margin: auto; padding: 0 6%; }
+  header {
+    min-height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .wordmark {
+    font: 29px Georgia, 'Times New Roman', serif;
+    letter-spacing: -1px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .wordmark small {
+    display: block;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 2px;
+    margin-top: 5px;
+  }
+  main {
+    min-height: calc(100svh - 84px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 0 64px;
+    text-align: center;
+  }
+  .error-code {
+    font: 400 clamp(120px, 23vw, 280px)/0.85 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.06em;
+    padding-right: 0.06em;
+    color: var(--color-accent);
+  }
+  h1 {
+    margin: 32px 0;
+    font: 400 clamp(32px, 5vw, 64px)/1.05 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.045em;
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 28px;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    border-radius: 3px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 180ms ease;
+  }
+  .home-link:hover { background: var(--color-accent); }
+  @media (max-width: 760px) {
+    header { min-height: 72px; }
+    .wordmark { font-size: 26px; }
+    main { min-height: calc(100svh - 72px); }
+  }
+</style>
