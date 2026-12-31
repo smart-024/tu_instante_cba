@@ -16,6 +16,7 @@ const {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preload" href="/fonts/lora/lora-latin-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		{noindex && <meta name="robots" content="noindex" />}
@@ -28,7 +29,22 @@ const {
 </html>
 
 <style is:global>
+	@font-face {
+		font-family: 'Lora';
+		src: url('/fonts/lora/lora-latin-normal.woff2') format('woff2');
+		font-style: normal;
+		font-weight: 400 700;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Lora';
+		src: url('/fonts/lora/lora-latin-italic.woff2') format('woff2');
+		font-style: italic;
+		font-weight: 400 700;
+		font-display: swap;
+	}
 	:root {
+		--font-body: 'Lora', Georgia, 'Times New Roman', serif;
 		--color-background: #d9212e;
 		--color-cream: #fff6e5;
 		--color-accent: #ffe394;
@@ -44,10 +60,22 @@ const {
 		min-height: 100%;
 	}
 	html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-	body { background: var(--color-background); color: var(--color-cream); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+	body { background: var(--color-background); color: var(--color-cream); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
 	a { color: inherit; }
 	a:focus-visible, button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 6px; }
 	::selection { background: var(--color-accent); color: var(--color-ink); }
+	@media (prefers-reduced-motion: no-preference) and (update: fast) {
+		:where(button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"], [data-button-motion]) {
+			transform: scale(0.97);
+			transition: transform 160ms ease-out;
+		}
+		:where(button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"], [data-button-motion]):is(:hover, :focus-visible, :active, :has(:focus-visible)):not(:disabled, [aria-disabled="true"], :has(:disabled)) {
+			transform: scale(1);
+		}
+		:where(button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"], [data-button-motion]):is(:disabled, [aria-disabled="true"], :has(:disabled)) {
+			transition: none;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
 		html { scroll-behavior: auto; }
 		*, *::before, *::after { animation: none !important; transition: none !important; }

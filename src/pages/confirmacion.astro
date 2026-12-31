@@ -19,7 +19,7 @@ import HeroBackground from '../components/HeroBackground.astro';
           <h1 id="confirmation-title">Revisá tu pedido</h1>
           <div class="empty-state" data-confirmation-empty hidden>
             <p>Todavía no elegiste tus Polaroids.</p>
-            <a class="button" href="/tu-pedido">Armá tu pedido</a>
+            <a class="button" href="/tu-pedido" data-button-motion>Armá tu pedido</a>
           </div>
           <div class="confirmation-details" data-confirmation-details hidden>
             <section class="order-overview" aria-label="Resumen del pedido">
@@ -59,6 +59,7 @@ import HeroBackground from '../components/HeroBackground.astro';
                 <p>Mandanos el comprobante de tu transferencia por Instagram.</p>
                 <a
                   class="button"
+                  data-button-motion
                   href="https://www.instagram.com/tuinstantecba/"
                   target="_blank"
                   rel="noopener noreferrer"

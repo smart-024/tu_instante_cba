@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import HeroBackground from '../components/HeroBackground.astro';
 ---
 
 <Layout
@@ -8,52 +9,91 @@ import SiteHeader from '../components/SiteHeader.astro';
   description="No encontramos la página que buscás. Volvé al inicio de Tu Instante Córdoba."
   noindex
 >
-  <div class="error-shell">
-    <SiteHeader />
-    <main>
-      <span class="error-code" aria-hidden="true">404</span>
-      <h1>No encontramos<br />esta página.</h1>
-      <a class="home-link" href="/">Volver al inicio</a>
-    </main>
+  <div class="error-page">
+    <HeroBackground observeSelector="#contenido" />
+    <div class="error-shell">
+      <a class="skip" href="#contenido">Ir al contenido</a>
+      <SiteHeader />
+      <main id="contenido">
+        <section class="error-card" aria-labelledby="error-title">
+          <span class="error-code" aria-hidden="true">404</span>
+          <h1 id="error-title">No encontramos esta página.</h1>
+          <a class="home-link" href="/" data-button-motion>Volver al inicio</a>
+        </section>
+      </main>
+    </div>
   </div>
 </Layout>
 
+<script>
+  import '../scripts/hero-motion';
+</script>
+
 <style>
+  .error-page { position: relative; isolation: isolate; min-height: 100svh; overflow-x: clip; }
   .error-shell { max-width: 1500px; margin: auto; padding-inline: clamp(1.25rem, 6vw, 5.625rem); }
+  .skip {
+    position: fixed;
+    top: -100px;
+    left: 1.25rem;
+    z-index: 10;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .skip:focus { top: 1rem; }
   main {
     min-height: calc(100svh - 4.5rem);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 0 64px;
+    display: grid;
+    place-items: center;
+    padding-block: 1.75rem 2.5rem;
+  }
+  .error-card {
+    --error-ink: #4b3026;
+    container-type: inline-size;
+    display: grid;
+    justify-items: center;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    width: 100%;
+    max-width: 60rem;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 4.5vw, 4rem);
+    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--color-cream);
+    color: var(--error-ink);
     text-align: center;
   }
   .error-code {
-    font: 400 clamp(6rem, 23vw, 17.5rem)/0.85 Georgia, 'Times New Roman', serif;
+    font: 400 min(44cqi, 14rem)/0.85 Georgia, 'Times New Roman', serif;
     letter-spacing: -0.06em;
     padding-right: 0.06em;
-    color: var(--color-accent);
+    color: var(--color-background);
   }
   h1 {
-    margin: 32px 0;
-    font: 400 clamp(2rem, 5vw, 4rem)/1.05 Georgia, 'Times New Roman', serif;
+    max-width: 14ch;
+    margin: 0;
+    font: 400 clamp(2rem, 5vw, 3.75rem)/1.05 Georgia, 'Times New Roman', serif;
     letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
   }
   .home-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
-    padding: 14px 28px;
-    background: var(--color-cream);
-    color: var(--color-ink);
-    border-radius: 3px;
-    font-size: 1rem;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.5rem;
+    background: var(--error-ink);
+    color: var(--color-cream);
+    border-radius: 0.875rem;
+    font: 600 1rem/1.4 var(--font-body);
     text-decoration: none;
-    transition: background 180ms ease;
+    overflow-wrap: anywhere;
   }
-  .home-link:hover { background: var(--color-accent); }
+  .home-link:hover { background: var(--color-ink); }
+  .home-link:focus-visible { outline: 3px solid var(--error-ink); outline-offset: 4px; }
+  @media (min-width: 30rem) {
+    .home-link { width: auto; min-width: 12rem; }
+  }
   @media (min-width: 48rem) {
     main { min-height: calc(100svh - 5.25rem); }
   }

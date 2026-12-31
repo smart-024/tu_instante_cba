@@ -9,7 +9,7 @@
     <path d="m37 63 15-21 17 23-17-6z" fill="#f6f1df"/>
     <path d="M11 116c31-16 53-12 80-2s36 8 52 0v26H11z" fill="#486c61"/>
     <path d="M11 133c42-12 80-8 132 0v7H11z" fill="#9cb5aa"/>
-    <text x="77" y="169" fill="#4b3026" font-family="Georgia, serif" font-size="20" text-anchor="middle">Ese día</text>
+    <text x="77" y="169" fill="#4b3026" font-family="Georgia, serif" font-size="20" font-style="italic" text-anchor="middle">24-07-26</text>
   </g>
   <g transform="translate(258 59) rotate(24)">
     <rect width="14" height="125" rx="2" fill="#c78552"/>

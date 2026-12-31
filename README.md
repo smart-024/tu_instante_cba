@@ -21,6 +21,10 @@ npm run preview
 
 The build generates static files in `dist/`. Edit `src/pages/index.astro` for homepage content and `src/layouts/Layout.astro` for metadata and global styles.
 
+## Typography
+
+Body copy, form options, and buttons use [Lora](https://fonts.google.com/specimen/Lora), with Georgia for the established headings. `src/layouts/Layout.astro` defines `--font-body` and two variable WOFF2 faces covering weights 400–700. The normal Latin face is preloaded; the italic face loads when used, including the preview discount tag and input hints. Both use `font-display: swap` and are served locally from `public/fonts/lora/`, so the site does not request fonts from an external provider. The files were obtained from Google Fonts; their SIL Open Font License is included alongside them.
+
 ## Mobile-first layout
 
 Phone layouts are the default CSS. The hero follows its content height, with the title above a proportionally sized Polaroid collage. Desktop columns are added at `48rem`; the same breakpoint is used by the shared `src/components/SiteHeader.astro` header.
