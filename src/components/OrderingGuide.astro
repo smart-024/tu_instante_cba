@@ -35,30 +35,55 @@ const steps = [
 
 <section class="ordering-guide" id="como-pedir" aria-labelledby="ordering-title">
   <h2 id="ordering-title">Cómo pedir tus Polaroids:</h2>
-  <ol class="steps" role="list">
-    {steps.map(step => (
-      <li class="step">
-        <div class="illustration">
-          <img src={`/how-to-order/${step.image}.svg`} alt={step.alt} width="320" height="240" loading="lazy" decoding="async" />
-        </div>
-        <div class="step-copy">
-          <h3>{step.title}</h3>
-          <p>{step.description}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
+  <div class="guide-carousel" data-ordering-carousel>
+    <div class="carousel-viewport" data-guide-viewport>
+      <ol class="steps" id="ordering-steps" role="list" data-guide-track>
+        {steps.map(step => (
+          <li class="step" data-guide-slide>
+            <div class="illustration">
+              <img src={`/how-to-order/${step.image}.svg`} alt={step.alt} width="320" height="240" loading="lazy" decoding="async" />
+            </div>
+            <div class="step-copy">
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <button class="carousel-button previous" type="button" aria-label="Paso anterior" aria-controls="ordering-steps" data-guide-previous hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m14 6-6 6 6 6" />
+      </svg>
+    </button>
+    <button class="carousel-button next" type="button" aria-label="Paso siguiente" aria-controls="ordering-steps" data-guide-next hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m10 6 6 6-6 6" />
+      </svg>
+    </button>
+    <p class="sr-only" aria-live="polite" aria-atomic="true" data-guide-status></p>
+    <div class="carousel-progress" aria-hidden="true" data-guide-progress hidden>
+      {steps.map(() => <span data-guide-dot></span>)}
+    </div>
+  </div>
   <div class="guide-action">
     <a class="order-link" href="/tu-pedido">Hacé tu pedido</a>
   </div>
 </section>
 
+<script>
+  import { initOrderingGuide } from '../scripts/ordering-guide';
+
+  document.querySelectorAll<HTMLElement>('[data-ordering-carousel]').forEach(initOrderingGuide);
+</script>
+
 <style>
   .ordering-guide {
     --guide-ink: #4b3026;
     --guide-muted: #705348;
+    --guide-padding: clamp(1.5rem, 4.5vw, 4rem);
     margin-block: 1.75rem 2.5rem;
-    padding: clamp(1.5rem, 4.5vw, 4rem);
+    padding: var(--guide-padding);
     border-radius: clamp(1.5rem, 3vw, 2.5rem);
     background: var(--color-cream);
     color: var(--guide-ink);
@@ -78,6 +103,85 @@ const steps = [
     padding: 0;
     list-style: none;
   }
+  .guide-carousel {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    margin-inline: calc(-1 * var(--guide-padding));
+  }
+  .carousel-viewport {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .guide-carousel[data-ready="true"] .carousel-viewport {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+  .guide-carousel[data-ready="true"] .steps {
+    display: flex;
+    gap: 0;
+    transform: translateX(var(--slide-offset, 0%));
+  }
+  .guide-carousel[data-ready="true"] .step {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .guide-carousel[data-ready="true"] .illustration {
+    width: min(16rem, calc(100cqi - 112px));
+  }
+  .carousel-button {
+    grid-row: 1;
+    grid-column: 1;
+    z-index: 1;
+    align-self: start;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: calc(min(16rem, calc(100cqi - 112px)) * 0.375 - 22px);
+    padding: 0;
+    border: 1px solid #70534855;
+    border-radius: 50%;
+    background: var(--color-cream);
+    color: var(--guide-ink);
+    cursor: pointer;
+  }
+  .carousel-button.next { grid-column: 3; }
+  .carousel-button:hover:not([aria-disabled="true"]) { background: #eddfc9; }
+  .carousel-button[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+  .carousel-button:focus-visible,
+  .guide-carousel:focus-visible { outline: 3px solid var(--guide-ink); outline-offset: 3px; }
+  .carousel-progress {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .carousel-progress span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #70534844;
+  }
+  .carousel-progress [data-active="true"] { background: var(--guide-ink); }
+  .carousel-button[hidden], .carousel-progress[hidden] { display: none; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .step {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -95,7 +199,14 @@ const steps = [
     height: auto;
     aspect-ratio: 4 / 3;
   }
-  .step-copy { min-width: 0; }
+  .step-copy {
+    width: 100%;
+    min-width: 0;
+    max-width: 38rem;
+    padding-inline: var(--guide-padding);
+    margin-inline: auto;
+    text-align: center;
+  }
   h3 {
     margin: 0 0 0.625rem;
     font: 400 1.375rem/1.15 Georgia, 'Times New Roman', serif;
@@ -109,7 +220,7 @@ const steps = [
     color: var(--guide-muted);
     overflow-wrap: anywhere;
   }
-  .guide-action { display: flex; justify-content: center; margin-top: clamp(2rem, 5vw, 3rem); }
+  .guide-action { display: flex; justify-content: center; margin-top: 1.75rem; }
   .order-link {
     display: inline-flex;
     justify-content: center;
@@ -128,21 +239,12 @@ const steps = [
   }
   .order-link:hover { background: var(--color-ink); }
   .order-link:focus-visible { outline: 3px solid var(--guide-ink); outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) and (update: fast) {
+    .guide-carousel[data-ready="true"] .steps { transition: transform 320ms ease-out; }
+  }
   @media (min-width: 30rem) { .order-link { width: auto; min-width: 12rem; } }
-  @media (min-width: 23rem) {
-    .step {
-      grid-template-columns: clamp(5.75rem, 25vw, 8rem) minmax(0, 1fr);
-      gap: 1rem;
-    }
-  }
   @media (min-width: 48rem) {
-    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
-    .step { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; }
-    .illustration { width: min(100%, 14rem); }
-  }
-  @media (min-width: 72rem) {
-    .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
     h2 { max-width: none; }
-    h3 { font-size: 1.5rem; }
+    h3 { font-size: 1.75rem; }
   }
 </style>
