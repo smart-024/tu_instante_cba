@@ -80,3 +80,5 @@ Build an attractive website for Tu Instante Córdoba, a business selling photo p
 - Start the dev server in background mode with `npm run dev -- --background`.
 - Manage it with `npm run astro -- dev stop`, `npm run astro -- dev status`, and `npm run astro -- dev logs`.
 - Consult the official Astro guides before related work: [components](https://docs.astro.build/en/basics/astro-components/), [routing](https://docs.astro.build/en/guides/routing/), [styling](https://docs.astro.build/en/guides/styling/), [framework components](https://docs.astro.build/en/guides/framework-components/), [content](https://docs.astro.build/en/guides/content-collections/), and [internationalization](https://docs.astro.build/en/guides/internationalization/).
+
+## EOF
