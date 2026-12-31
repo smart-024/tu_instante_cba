@@ -2,6 +2,7 @@
 const targets = [...document.querySelectorAll<HTMLElement>('[data-hero-motion]')];
 const staticMotion = window.matchMedia('(prefers-reduced-motion: reduce), (update: slow)');
 const visibility = new WeakMap<HTMLElement, boolean>();
+// No per-frame JavaScript: CSS handles motion; events only update its state.
 
 const sync = () => {
   for (const target of targets) {
