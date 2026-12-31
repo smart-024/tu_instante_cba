@@ -1,0 +1,254 @@
+---
+import { sizes, borders, quantities, initialSelection, textLimit } from '../data/polaroid-options';
+import { calculateOrderPrice, formatArs } from '../data/pricing';
+import '../styles/price-odometer.css';
+const photoUrl = 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=max&w=480&q=80';
+const initialPrice = calculateOrderPrice({ ...initialSelection, text: '' });
+---
+
+<section class="order-builder" id="tu-pedido" aria-labelledby="order-title" data-order-builder>
+  <h1 id="order-title">Armá tus Polaroids</h1>
+  <div class="builder-layout">
+    <form class="order-form" data-order-form aria-label="Personalizá tus Polaroids">
+      <fieldset>
+        <legend>Tamaño</legend>
+        <div class="choices size-choices">
+          {sizes.map(size => (
+            <label class="choice">
+              <input type="radio" name="size" value={size.value} checked={size.value === initialSelection.size} />
+              <span class="choice-card">{size.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Marco</legend>
+        <div class="choices border-choices">
+          {borders.map(border => (
+            <label class="choice border-choice">
+              <input type="radio" name="border" value={border.value} checked={border.value === initialSelection.border} />
+              <span class="choice-card border-card">
+                <span class="border-swatch frame-surface" data-border={border.value} aria-hidden="true">
+                  <span class="swatch-photo"></span>
+                </span>
+                <span>{border.label}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cantidad de fotos</legend>
+        <div class="choices quantity-choices">
+          {quantities.map(quantity => (
+            <label class="choice quantity-choice">
+              <input type="radio" name="quantity" value={quantity} checked={quantity === initialSelection.quantity} />
+              <span class="choice-card">{quantity}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="text-field">
+        <label for="polaroid-text">Texto personalizado</label>
+        <div class="text-input">
+          <textarea
+            id="polaroid-text"
+            name="text"
+            rows="2"
+            maxlength={textLimit}
+            placeholder="(opcional)"
+            aria-describedby="text-count text-limit-status"
+            data-order-text
+          ></textarea>
+          <p class="character-count" id="text-count"><span data-text-count>0</span> / {textLimit} caracteres</p>
+        </div>
+        <p class="visually-hidden" id="text-limit-status" role="status" data-text-limit-status></p>
+      </div>
+      <button class="continue-button" type="submit" data-order-continue disabled>Continuar</button>
+      <p class="form-error" role="alert" data-order-error hidden>Revisá el tamaño, el marco y la cantidad para continuar.</p>
+      <noscript><p class="field-hint">Activá JavaScript para personalizar y continuar con tu pedido.</p></noscript>
+    </form>
+
+    <figure class="preview-pane" aria-label="Vista previa de tus Polaroids">
+      <div class="preview-stage">
+        <div class="preview-print frame-surface" data-preview-print data-border={initialSelection.border}>
+          <img src={photoUrl} alt="Foto de ejemplo: un lago rodeado de montañas" width="480" height="520" loading="lazy" decoding="async" />
+          <p class="preview-text" data-preview-text></p>
+        </div>
+      </div>
+      <figcaption class="preview-price" aria-live="polite" aria-atomic="true">
+        <span>Precio final</span>
+        <strong data-preview-total>{formatArs(initialPrice.total)}</strong>
+        <span class="preview-discount" data-preview-discount hidden></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import '../scripts/order-builder';
+</script>
+
+<style>
+  .order-builder {
+    --order-ink: #4b3026;
+    --order-muted: #705348;
+    --order-line: #c9b69e;
+    margin-block: 0 2.5rem;
+    padding: clamp(1.5rem, 4.5vw, 4rem);
+    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--color-cream);
+    color: var(--order-ink);
+    scroll-margin-top: 1.5rem;
+  }
+  h1 {
+    margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+    font: 400 clamp(2.125rem, 6vw, 3.75rem)/1.05 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  .builder-layout { display: grid; gap: 2rem; align-items: start; }
+  .order-form { display: grid; gap: 1.75rem; min-width: 0; container-type: inline-size; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend, .text-field > label {
+    display: block;
+    margin-bottom: 0.875rem;
+    padding: 0;
+    font: 400 1.5rem/1.2 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.025em;
+  }
+  .choices { display: grid; gap: 0.75rem; }
+  .size-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
+  .quantity-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.25rem), 1fr)); }
+  .choice { position: relative; min-width: 0; cursor: pointer; }
+  .choice input {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0.875rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    transform: translateY(-50%);
+    accent-color: var(--order-ink);
+    cursor: pointer;
+  }
+  .choice-card {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    height: 100%;
+    padding: 0.875rem 0.75rem 0.875rem 2.5rem;
+    border: 2px solid var(--order-line);
+    border-radius: 0.875rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .choice input:checked + .choice-card { border-color: var(--order-ink); background: #efe2cf; }
+  .choice input:focus-visible { outline: none; }
+  .choice input:focus-visible + .choice-card { outline: 3px solid var(--order-ink); outline-offset: 3px; }
+  .quantity-choice input { left: 0.625rem; }
+  .quantity-choice .choice-card { padding-inline: 2rem 0.5rem; }
+  .border-choice input { left: auto; right: 1rem; }
+  .border-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 0.75rem 3rem 0.75rem 0.875rem; }
+  @container (min-width: 14rem) {
+    .border-card { grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; }
+  }
+  .frame-surface { background-color: #fffdf6; }
+  .frame-surface[data-border="margaritas"] { background-image: url('/borders/margaritas.svg'); background-size: 48px 48px; }
+  .frame-surface[data-border="corazones"] { background-image: url('/borders/corazones.svg'); background-size: 40px 40px; }
+  .border-swatch { display: block; width: 3rem; aspect-ratio: 0.8; padding: 0.3rem 0.3rem 0.8rem; border: 1px solid #ddcdb5; }
+  .border-swatch[data-border] { background-size: 24px 24px; }
+  .swatch-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, transparent 50%, #486c61 51%), linear-gradient(35deg, #7d958a 50%, #c7d7d3 51%);
+  }
+  .text-field { min-width: 0; }
+  .text-field > label { margin-bottom: 0.5rem; }
+  .text-input { position: relative; margin-top: 0.75rem; }
+  .field-hint, .character-count { margin: 0; color: var(--order-muted); font-size: 0.875rem; line-height: 1.5; }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 6.5rem;
+    margin: 0;
+    padding: 0.875rem 0.875rem 2.75rem;
+    border: 2px solid var(--order-line);
+    border-radius: 0.875rem;
+    background: #fffaf1;
+    color: var(--order-ink);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  textarea::placeholder { color: var(--order-muted); font-style: normal; opacity: 1; }
+  textarea:focus-visible { outline: 3px solid var(--order-ink); outline-offset: 3px; }
+  .character-count {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.625rem;
+    text-align: right;
+    pointer-events: none;
+  }
+  .continue-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.5rem;
+    border: 0;
+    border-radius: 0.875rem;
+    background: var(--order-ink);
+    color: var(--color-cream);
+    font: 600 1rem/1.4 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+  }
+  .continue-button:hover { background: var(--color-ink); }
+  .continue-button:focus-visible { outline: 3px solid var(--order-ink); outline-offset: 4px; }
+  .continue-button:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-error { margin: 0; color: #8d2431; font-size: 0.9375rem; line-height: 1.5; }
+  .preview-pane {
+    grid-row: 1;
+    min-width: 0;
+    margin: 0;
+  }
+  .preview-stage { display: grid; place-items: center; min-height: 17.5rem; }
+  .preview-price { display: grid; grid-template-rows: auto auto minmax(1.5em, auto); align-content: start; gap: 0.375rem; margin-top: 1rem; color: var(--order-muted); font-size: 0.875rem; line-height: 1.5; text-align: center; }
+  .preview-price strong { color: var(--order-ink); font-size: clamp(1.375rem, 4vw, 1.75rem); line-height: 1.2; overflow-wrap: anywhere; }
+  .preview-discount { font-size: 0.8125rem; }
+  .preview-print {
+    width: min(100%, 13rem);
+    padding: 0.625rem 0.625rem 0.75rem;
+    box-shadow: 0 8px 16px #4b30261a, 0 1px 3px #4b302617;
+  }
+  .preview-print img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #c7d7d3; }
+  .preview-text {
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    margin: 0.625rem 0 0;
+    padding: 0.125rem 0.25rem;
+    color: var(--order-ink);
+    font: italic 700 0.9375rem/1.25 Georgia, 'Times New Roman', serif;
+    text-align: center;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 48rem) {
+    .builder-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 5rem); }
+    .preview-pane { grid-column: 2; grid-row: 1; }
+    .order-form { grid-column: 1; grid-row: 1; }
+  }
+  @media (min-width: 48rem) and (min-height: 44rem) {
+    .preview-pane { position: sticky; top: 1.5rem; }
+  }
+</style>

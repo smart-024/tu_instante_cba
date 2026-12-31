@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <symbol id="landscape" viewBox="0 0 60 64">
+      <path fill="#c7d7d3" d="M0 0h60v64H0z"/>
+      <circle cx="45" cy="17" r="8" fill="#f8df9f"/>
+      <path d="m0 48 21-31 20 26 10-12 9 16v17H0z" fill="#7d958a"/>
+      <path d="m14 27 7-10 8 11-8-3z" fill="#f6f1df"/>
+      <path d="M0 56c18-11 26-9 41-3s14 4 19 3v8H0z" fill="#486c61"/>
+    </symbol>
+    <symbol id="selected" viewBox="0 0 18 18">
+      <circle cx="9" cy="9" r="8.5" fill="#ad3040" stroke="#fffdf6"/>
+      <path d="m5 9 2.5 2.5L13 6" stroke="#fffdf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+  <ellipse cx="162" cy="215" rx="114" ry="12" fill="#e9dac4"/>
+  <g transform="translate(168 76) rotate(12 58 65)">
+    <rect x="8" y="-6" width="99" height="126" rx="3" fill="#efdfc9" stroke="#d4bfa1"/>
+    <rect x="-4" y="3" width="99" height="126" rx="3" fill="#fff9ed" stroke="#d4bfa1"/>
+    <rect x="4" y="11" width="83" height="89" rx="1" fill="#c7d7d3"/>
+    <use href="#landscape" x="4" y="11" width="83" height="89"/>
+  </g>
+  <g transform="translate(55 17) rotate(-6 61 99)">
+    <rect x="3" y="4" width="122" height="198" rx="18" fill="#ccb99e" opacity=".4"/>
+    <rect width="122" height="198" rx="18" fill="#4b3026"/>
+    <rect x="6" y="6" width="110" height="186" rx="13" fill="#fff9ed"/>
+    <rect x="43" y="12" width="36" height="5" rx="2.5" fill="#4b3026"/>
+    <use href="#landscape" x="13" y="31" width="45" height="49"/>
+    <use href="#landscape" x="64" y="31" width="45" height="49"/>
+    <use href="#landscape" x="13" y="87" width="45" height="49"/>
+    <path fill="#e2b29b" d="M64 87h45v49H64z"/>
+    <circle cx="86" cy="106" r="9" fill="#f8df9f"/>
+    <path d="m64 132 19-23 26 27H64z" fill="#b26f61"/>
+    <use href="#selected" x="40" y="64" width="18" height="18"/>
+    <use href="#selected" x="91" y="64" width="18" height="18"/>
+    <use href="#selected" x="40" y="120" width="18" height="18"/>
+    <rect x="13" y="151" width="96" height="22" rx="6" fill="#ebddc8"/>
+    <circle cx="43" cy="162" r="3" fill="#9e8268"/>
+    <circle cx="61" cy="162" r="3" fill="#9e8268"/>
+    <circle cx="79" cy="162" r="3" fill="#9e8268"/>
+    <path d="M45 183h32" stroke="#b8a48d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

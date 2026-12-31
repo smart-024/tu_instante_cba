@@ -1,0 +1,57 @@
+---
+interface Props {
+  observeSelector?: string;
+}
+const { observeSelector = '#inicio' } = Astro.props;
+---
+
+<div class="hero-backdrop" data-hero-motion data-motion-observe={observeSelector} data-paused="false" aria-hidden="true">
+  <div class="gradient-base"></div>
+  <div class="gradient-shift"></div>
+  <div class="grain"></div>
+</div>
+
+<style>
+  .hero-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    isolation: isolate;
+    pointer-events: none;
+  }
+  .gradient-base, .gradient-shift, .grain {
+    position: absolute;
+    inset: 0;
+  }
+  .gradient-base {
+    background:
+      radial-gradient(ellipse at 5% 8%, #d31d2d 5%, transparent 65%),
+      radial-gradient(ellipse at 96% 90%, #6e1238 10%, transparent 70%),
+      linear-gradient(125deg, #ca1b31, #9c1740);
+  }
+  .gradient-shift {
+    opacity: 0;
+    background:
+      radial-gradient(ellipse at 5% 10%, #761139 8%, transparent 68%),
+      radial-gradient(ellipse at 95% 88%, #d31d2d 12%, transparent 70%),
+      linear-gradient(45deg, #9c1740, #c91a31);
+  }
+  .grain {
+    background: url('/grain.png') repeat;
+    background-size: 128px 128px;
+    opacity: 0.25;
+  }
+  /* Crossfade cached layers; never resize or transform the hero background. */
+  @keyframes gradient-tide {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (update: fast) {
+    [data-motion-ready="true"] .gradient-shift {
+      animation: gradient-tide 14s ease-in-out infinite;
+      will-change: opacity;
+    }
+    [data-paused="true"] .gradient-shift { animation-play-state: paused; }
+  }
+</style>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+  <ellipse cx="159" cy="210" rx="110" ry="13" fill="#e9dac4"/>
+  <g transform="translate(65 22) rotate(-7 77 94)">
+    <rect x="3" y="5" width="154" height="187" rx="3" fill="#ccb99e" opacity=".4"/>
+    <rect width="154" height="187" rx="3" fill="#fffdf6" stroke="#ddcdb5"/>
+    <path fill="#c7d7d3" d="M11 11h132v129H11z"/>
+    <circle cx="112" cy="41" r="14" fill="#f8df9f"/>
+    <path d="m11 102 41-60 35 47 25-29 31 43v37H11z" fill="#7d958a"/>
+    <path d="m37 63 15-21 17 23-17-6z" fill="#f6f1df"/>
+    <path d="M11 116c31-16 53-12 80-2s36 8 52 0v26H11z" fill="#486c61"/>
+    <path d="M11 133c42-12 80-8 132 0v7H11z" fill="#9cb5aa"/>
+    <text x="77" y="169" fill="#4b3026" font-family="Georgia, serif" font-size="20" text-anchor="middle">Ese día</text>
+  </g>
+  <g transform="translate(258 59) rotate(24)">
+    <rect width="14" height="125" rx="2" fill="#c78552"/>
+    <path d="M3 13h4v106H3z" fill="#e9b77c"/>
+    <path d="M0 12h14v8H0z" fill="#e1ceb1"/>
+    <path d="M0 4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8H0z" fill="#cf8176"/>
+    <path d="m0 125 7 18 7-18z" fill="#ead0a5"/>
+    <path d="m4 136 3 7 3-7z" fill="#4b3026"/>
+  </g>
+</svg>

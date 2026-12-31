@@ -1,0 +1,148 @@
+---
+const steps = [
+  {
+    title: 'Elegí el tamaño',
+    description: 'Tenés dos opciones para darle forma a tus recuerdos.',
+    image: 'sizes',
+    alt: 'Una Polaroid Mini junto a una Polaroid Clásica más grande',
+  },
+  {
+    title: 'Elegí el marco',
+    description: 'Elegí cuál de nuestros diseños disponibles querés para el marco de tus fotos.',
+    image: 'backgrounds',
+    alt: 'Tres marcos de Polaroid: blanco, con margaritas y con pequeños corazones',
+  },
+  {
+    title: 'Elegí la cantidad',
+    description: 'Indicá cuántas fotos querés imprimir para armar tu pedido.',
+    image: 'quantity',
+    alt: 'Una pila de fotos Polaroid con una cantidad de ejemplo',
+  },
+  {
+    title: 'Agregá un texto',
+    description: 'Sumá una frase, un nombre o una fecha para hacerlas todavía más tuyas.',
+    image: 'personalize',
+    alt: 'Una Polaroid con la frase Ese día escrita en su borde inferior',
+  },
+  {
+    title: 'Envianos tus fotos',
+    description: 'Elegí tus fotos y envialas para preparar la impresión.',
+    image: 'photos',
+    alt: 'Un teléfono con fotos seleccionadas junto a un grupo de archivos de imagen',
+  },
+];
+---
+
+<section class="ordering-guide" id="como-pedir" aria-labelledby="ordering-title">
+  <h2 id="ordering-title">Cómo pedir tus Polaroids:</h2>
+  <ol class="steps" role="list">
+    {steps.map(step => (
+      <li class="step">
+        <div class="illustration">
+          <img src={`/how-to-order/${step.image}.svg`} alt={step.alt} width="320" height="240" loading="lazy" decoding="async" />
+        </div>
+        <div class="step-copy">
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="guide-action">
+    <a class="order-link" href="/tu-pedido">Hacé tu pedido</a>
+  </div>
+</section>
+
+<style>
+  .ordering-guide {
+    --guide-ink: #4b3026;
+    --guide-muted: #705348;
+    margin-block: 1.75rem 2.5rem;
+    padding: clamp(1.5rem, 4.5vw, 4rem);
+    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--color-cream);
+    color: var(--guide-ink);
+  }
+  h2 {
+    max-width: 13ch;
+    margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+    font: 400 clamp(2.125rem, 6vw, 3.75rem)/1.05 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    min-width: 0;
+    align-items: center;
+  }
+  .illustration {
+    width: min(100%, 12rem);
+    margin-inline: auto;
+  }
+  .illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .step-copy { min-width: 0; }
+  h3 {
+    margin: 0 0 0.625rem;
+    font: 400 1.375rem/1.15 Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--guide-muted);
+    overflow-wrap: anywhere;
+  }
+  .guide-action { display: flex; justify-content: center; margin-top: clamp(2rem, 5vw, 3rem); }
+  .order-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.875rem;
+    background: var(--guide-ink);
+    color: var(--color-cream);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+  }
+  .order-link:hover { background: var(--color-ink); }
+  .order-link:focus-visible { outline: 3px solid var(--guide-ink); outline-offset: 4px; }
+  @media (min-width: 30rem) { .order-link { width: auto; min-width: 12rem; } }
+  @media (min-width: 23rem) {
+    .step {
+      grid-template-columns: clamp(5.75rem, 25vw, 8rem) minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+    .step { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; }
+    .illustration { width: min(100%, 14rem); }
+  }
+  @media (min-width: 72rem) {
+    .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+    h2 { max-width: none; }
+    h3 { font-size: 1.5rem; }
+  }
+</style>

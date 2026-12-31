@@ -1,0 +1,126 @@
+---
+interface Props {
+  entranceDelay?: number;
+}
+const { entranceDelay = 1000 } = Astro.props;
+const photos = [
+  { id: 'photo-1476514525535-07fb3b4ae5f1', alt: 'Un lago de agua turquesa rodeado de montañas', name: 'back-photo' },
+  { id: 'photo-1557236751-b60abca1479e', alt: 'Manos de una familia juntas, en blanco y negro', name: 'middle-photo' },
+  { id: 'photo-1694184023356-e1edfd130269', alt: 'Un valle cubierto de hierba entre montañas rocosas bajo un cielo nublado', name: 'front-photo' },
+];
+const imageWidths = [240, 360, 480, 640, 800];
+const photoUrl = (id: string, width: number) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=max&w=${width}&q=80`;
+
+---
+
+<div class="scene" data-hero-motion data-paused="false" style={`--entrance-delay:${entranceDelay}ms`}>
+  <div class="photo-stage" role="group" aria-label="Fotografías de muestra en formato Polaroid">
+    {photos.map((photo, index) => (
+      <div class:list={['photo-arrival', photo.name]}>
+        <figure class="print">
+
+          <img
+            src={photoUrl(photo.id, 480)}
+            srcset={imageWidths.map(width => `${photoUrl(photo.id, width)} ${width}w`).join(', ')}
+            sizes="(min-width: 94rem) 280px, (min-width: 48rem) 20vw, (min-width: 34rem) 240px, 46vw"
+            alt={photo.alt}
+            width="360"
+            height="440"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
+        </figure>
+      </div>
+    ))}
+
+  </div>
+</div>
+
+<style>
+  .scene {
+    --sway-angle: 0.45deg;
+    justify-self: end;
+    width: min(100%, 30rem);
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .photo-stage {
+    position: relative;
+    aspect-ratio: 1.1;
+    isolation: isolate;
+  }
+  .photo-arrival {
+    position: absolute;
+    width: 53%;
+  }
+  .print {
+    position: relative;
+    margin: 0;
+    padding: clamp(0.5rem, 2cqi, 0.75rem);
+    padding-bottom: clamp(1.5rem, 7cqi, 2.5rem);
+    background: var(--color-cream);
+    box-shadow: 0 10px 25px #461b2333, 0 1px 3px #461b2320;
+    transform: rotate(var(--photo-tilt));
+    transform-origin: 50% 0;
+  }
+  .print img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.1;
+    object-fit: cover;
+    background: var(--color-photo-fallback);
+  }
+  .middle-photo {
+    --photo-tilt: -10deg;
+    --photo-delay: 320ms;
+    --sway-duration: 13s;
+    top: calc(14.6% + 0.75rem);
+    left: 6%;
+    z-index: 2;
+  }
+  .back-photo {
+    --photo-tilt: 9deg;
+    --photo-delay: 0ms;
+    --sway-duration: 16s;
+    top: calc(14.4% + 0.75rem);
+    right: 6%;
+  }
+  .front-photo {
+    --photo-tilt: 6deg;
+    --photo-delay: 640ms;
+    --sway-duration: 14.5s;
+    bottom: 5%;
+    right: 8%;
+    width: 49%;
+    z-index: 3;
+  }
+  .front-photo img { aspect-ratio: 1; }
+  @keyframes photo-enter {
+    0% { opacity: 0; transform: translate3d(100vw, 1rem, 0) rotate(12deg); }
+    65% { opacity: 1; }
+    82% { opacity: 1; transform: translate3d(-0.45rem, 0, 0) rotate(-1deg); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  }
+  @keyframes polaroid-sway {
+    0%, 100% { transform: rotate(calc(var(--photo-tilt) - var(--sway-angle))); }
+    50% { transform: rotate(calc(var(--photo-tilt) + var(--sway-angle))); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (update: fast) {
+    [data-motion-ready="true"] .photo-arrival {
+      animation: photo-enter 800ms cubic-bezier(0.16, 0.85, 0.25, 1) calc(var(--entrance-delay) + var(--photo-delay)) both;
+    }
+    [data-motion-ready="true"] .print {
+      animation: polaroid-sway var(--sway-duration) ease-in-out infinite;
+      will-change: transform;
+    }
+    [data-paused="true"] :is(.photo-arrival, .print) {
+      animation-play-state: paused;
+    }
+  }
+  @media (min-width: 48rem) {
+    .scene { --sway-angle: 0.7deg; align-self: end; max-width: 36.25rem; }
+  }
+</style>

@@ -1,0 +1,35 @@
+.price-odometer {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price-odometer__accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.price-odometer__visual {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  vertical-align: bottom;
+  user-select: none;
+}
+
+.price-odometer__digit {
+  display: inline-block;
+  width: 1ch;
+  height: 1.2em;
+  overflow: hidden;
+  contain: paint;
+}
+
+.price-odometer__track { display: block; }
+.price-odometer__track--rolling { will-change: transform; }
+.price-odometer__row { display: block; height: 1.2em; line-height: 1.2em; }

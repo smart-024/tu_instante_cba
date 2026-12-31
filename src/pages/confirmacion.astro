@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroBackground from '../components/HeroBackground.astro';
+---
+
+<Layout
+  title="Revisá tu pedido · Tu Instante Córdoba"
+  description="Revisá tus Polaroids, consultá los datos para la transferencia y enviá tu comprobante por Instagram."
+  noindex
+>
+  <div class="confirmation-page">
+    <HeroBackground observeSelector="#contenido" />
+    <div class="confirmation-shell">
+      <a class="skip" href="#contenido">Ir al contenido</a>
+      <SiteHeader />
+      <main id="contenido">
+        <section class="confirmation-card" aria-labelledby="confirmation-title" data-order-confirmation>
+          <h1 id="confirmation-title">Revisá tu pedido</h1>
+          <div class="empty-state" data-confirmation-empty hidden>
+            <p>Todavía no elegiste tus Polaroids.</p>
+            <a class="button" href="/tu-pedido">Armá tu pedido</a>
+          </div>
+          <div class="confirmation-details" data-confirmation-details hidden>
+            <section class="order-overview" aria-label="Resumen del pedido">
+              <dl class="order-summary">
+                <div><dt>Tamaño</dt><dd data-confirmation-size></dd></div>
+                <div><dt>Marco</dt><dd data-confirmation-border></dd></div>
+                <div><dt>Cantidad de fotos</dt><dd data-confirmation-quantity></dd></div>
+                <div class="caption-summary"><dt>Texto personalizado</dt><dd data-confirmation-text></dd></div>
+              </dl>
+              <a class="edit-link" href="/tu-pedido" data-edit-order>Editar pedido</a>
+              <section class="price-breakdown" aria-labelledby="price-title">
+                <h2 id="price-title">Detalle del precio</h2>
+                <dl>
+                  <div><dt>Foto por unidad</dt><dd data-price-base></dd></div>
+                  <div><dt>Marco por unidad</dt><dd data-price-border></dd></div>
+                  <div><dt>Texto por unidad</dt><dd data-price-text></dd></div>
+                  <div><dt data-price-subtotal-label>Subtotal</dt><dd data-price-subtotal></dd></div>
+                  <div data-price-discount-row hidden><dt data-price-discount-label>Descuento</dt><dd data-price-discount></dd></div>
+                  <div class="price-total"><dt>Total</dt><dd data-price-total></dd></div>
+                </dl>
+                <p class="price-note">Precios de ejemplo, expresados en pesos argentinos.</p>
+              </section>
+            </section>
+            <div class="payment-column">
+              <section aria-labelledby="payment-title">
+                <h2 id="payment-title">Pago por transferencia</h2>
+                <dl class="payment-details">
+                  <div><dt>Banco</dt><dd>Banco de ejemplo</dd></div>
+                  <div><dt>Titular</dt><dd>Tu Instante (ejemplo)</dd></div>
+                  <div><dt>Alias</dt><dd class="payment-alias">ALIAS DE EJEMPLO</dd></div>
+                  <div><dt>Importe</dt><dd data-payment-amount></dd></div>
+                </dl>
+                <p class="payment-note">Datos de ejemplo. No realices transferencias a esta cuenta.</p>
+              </section>
+              <section class="receipt-section" aria-labelledby="receipt-title">
+                <h2 id="receipt-title">Enviá el comprobante</h2>
+                <p>Mandanos el comprobante de tu transferencia por Instagram.</p>
+                <a
+                  class="button"
+                  href="https://www.instagram.com/tuinstantecba/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Enviar comprobante por Instagram (se abre en otra pestaña)"
+                >Enviar comprobante por Instagram</a>
+              </section>
+            </div>
+          </div>
+          <noscript><p>Activá JavaScript para ver el resumen de tu pedido.</p><a class="edit-link" href="/tu-pedido">Volver al pedido</a></noscript>
+        </section>
+      </main>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/hero-motion';
+  import '../scripts/order-confirmation';
+</script>
+
+<style>
+  .confirmation-page { position: relative; isolation: isolate; min-height: 100svh; overflow-x: clip; }
+  .confirmation-shell { max-width: 1500px; margin-inline: auto; padding-inline: clamp(1.25rem, 6vw, 5.625rem); }
+  main { padding-top: 1.75rem; }
+  .skip { position: fixed; top: -100px; left: 1.25rem; z-index: 10; padding: 0.75rem 1.25rem; background: var(--color-ink); color: var(--color-cream); }
+  .skip:focus { top: 1rem; }
+  .confirmation-card {
+    --confirmation-ink: #4b3026;
+    --confirmation-muted: #705348;
+    margin-bottom: 2.5rem;
+    padding: clamp(1.5rem, 4.5vw, 4rem);
+    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--color-cream);
+    color: var(--confirmation-ink);
+  }
+  h1 { margin: 0 0 clamp(1.75rem, 4vw, 3rem); font: 400 clamp(2.125rem, 6vw, 3.75rem)/1.05 Georgia, 'Times New Roman', serif; letter-spacing: -0.045em; overflow-wrap: anywhere; }
+  h2 { margin: 0 0 1.25rem; font: 400 1.625rem/1.15 Georgia, 'Times New Roman', serif; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+  p { margin: 0; color: var(--confirmation-muted); font-size: 1rem; line-height: 1.55; }
+  .confirmation-details { display: grid; gap: 2.5rem; align-items: start; }
+  .confirmation-details[hidden], .empty-state[hidden] { display: none; }
+  .confirmation-details > *, .payment-column { min-width: 0; }
+  dl { display: grid; gap: 1rem; margin: 0; }
+  dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; font-size: 1rem; line-height: 1.5; }
+  dt { color: var(--confirmation-muted); }
+  dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .caption-summary { display: grid; justify-content: normal; }
+  .caption-summary dd { white-space: pre-wrap; }
+  .price-breakdown { margin-top: 2rem; }
+  dl > div[hidden] { display: none; }
+  .price-total { margin-top: 0.5rem; font-size: 1.375rem; }
+  .price-total dt { color: var(--confirmation-ink); font-weight: 600; }
+  .price-note { margin-top: 1rem; font-size: 0.875rem; }
+  .edit-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.25rem; font-size: 1rem; text-underline-offset: 0.25em; }
+  .payment-alias { letter-spacing: 0.025em; }
+  .payment-note { margin-top: 1.25rem; font-size: 0.875rem; }
+  .receipt-section { margin-top: 2.5rem; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 3.5rem;
+    margin-top: 1.25rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.875rem;
+    background: var(--confirmation-ink);
+    color: var(--color-cream);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .button:hover { background: var(--color-ink); }
+  .confirmation-card a:focus-visible { outline: 3px solid var(--confirmation-ink); outline-offset: 4px; }
+  @media (min-width: 48rem) {
+    .confirmation-details { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); }
+  }
+</style>

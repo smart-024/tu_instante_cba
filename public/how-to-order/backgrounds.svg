@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <pattern id="margaritas" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path fill="#fffaf0" d="M0 0h28v28H0z"/>
+      <g transform="translate(14 14)" fill="#fffdf6" stroke="#cabea0" stroke-width=".6">
+        <ellipse cy="-4" rx="2.3" ry="3.5"/>
+        <ellipse cy="-4" rx="2.3" ry="3.5" transform="rotate(60)"/>
+        <ellipse cy="-4" rx="2.3" ry="3.5" transform="rotate(120)"/>
+        <ellipse cy="-4" rx="2.3" ry="3.5" transform="rotate(180)"/>
+        <ellipse cy="-4" rx="2.3" ry="3.5" transform="rotate(240)"/>
+        <ellipse cy="-4" rx="2.3" ry="3.5" transform="rotate(300)"/>
+        <circle r="2.5" fill="#d6ab47" stroke="none"/>
+      </g>
+    </pattern>
+    <pattern id="hearts" width="27" height="25" patternUnits="userSpaceOnUse">
+      <path fill="#fff1df" d="M0 0h27v25H0z"/>
+      <path d="M13.5 17.5 8 12a3.2 3.2 0 0 1 5.5-3.2A3.2 3.2 0 0 1 19 12z" fill="#ce7469"/>
+    </pattern>
+    <symbol id="landscape" viewBox="0 0 90 96">
+      <path fill="#c7d7d3" d="M0 0h90v96H0z"/>
+      <circle cx="65" cy="24" r="11" fill="#f8df9f"/>
+      <path d="m0 69 27-43 27 34 13-14 23 24v26H0z" fill="#7d958a"/>
+      <path d="m18 40 9-14 11 15-11-5z" fill="#f6f1df"/>
+      <path d="M0 80c24-13 40-11 58-2s24 6 32 4v14H0z" fill="#486c61"/>
+    </symbol>
+  </defs>
+  <ellipse cx="161" cy="210" rx="129" ry="13" fill="#e9dac4"/>
+  <g transform="translate(21 64) rotate(-13 54 72)">
+    <rect x="2" y="4" width="108" height="145" rx="3" fill="#ccb99e" opacity=".35"/>
+    <rect width="108" height="145" rx="3" fill="#fffdf6" stroke="#ddcdb5"/>
+    <use href="#landscape" x="8" y="8" width="92" height="98"/>
+  </g>
+  <g transform="translate(110 25) rotate(2 54 72)">
+    <rect x="2" y="4" width="108" height="145" rx="3" fill="#ccb99e" opacity=".35"/>
+    <rect width="108" height="145" rx="3" fill="url(#margaritas)" stroke="#d9cdb4"/>
+    <use href="#landscape" x="8" y="8" width="92" height="98"/>
+  </g>
+  <g transform="translate(190 63) rotate(12 54 72)">
+    <rect x="2" y="4" width="108" height="145" rx="3" fill="#ccb99e" opacity=".35"/>
+    <rect width="108" height="145" rx="3" fill="url(#hearts)" stroke="#ddc2ad"/>
+    <use href="#landscape" x="8" y="8" width="92" height="98"/>
+  </g>
+</svg>
